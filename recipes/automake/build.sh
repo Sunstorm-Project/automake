@@ -19,7 +19,14 @@ build_automake() {
         > "${LOGS}/automake-configure.log" 2>&1
 
     log "  Installing automake..."
-    logged_make "${LOGS}/automake-install.log" install DESTDIR="${dest}"
+    logged_make "${LOGS}/automake-install.log" install DESTDIR="${dest}" || return 1
+
+    # Point installed scripts at the packaged Solaris interpreters.
+    local program
+    for program in aclocal aclocal-1.18 automake automake-1.18; do
+        sed -i "s|/usr/bin/perl|${PREFIX}/bin/perl|g; s|/usr/bin/m4|${PREFIX}/bin/m4|g" \
+            "${dest}${PREFIX}/bin/${program}" || return 1
+    done
 
     pkg_staging "${PKG_CODE}" "${VERSION}" "${dest}" "${PACKAGES_DIR}/automake"
 }
