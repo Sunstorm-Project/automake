@@ -1,7 +1,7 @@
 PKG_CODE="SSTamake"
 VERSION="1.18.1"
 URL="https://ftpmirror.gnu.org/gnu/automake/automake-1.18.1.tar.xz"
-SHA256=""
+SHA256="168aa363278351b89af56684448f525a5bce5079d0b6842bd910fdd3f1646887"
 
 build_automake() {
     banner "Building: automake ${VERSION}"
@@ -9,6 +9,7 @@ build_automake() {
     rm -rf "$dest" "${WORK}/automake-${VERSION}"
 
     download "${URL}" "${SOURCES}/automake-${VERSION}.tar.xz"
+    verify_sha256 "${SOURCES}/automake-${VERSION}.tar.xz" "${SHA256}"
     cd "$WORK" && tar xf "${SOURCES}/automake-${VERSION}.tar.xz"
 
     # automake is pure Perl/shell -- host configure, target prefix
